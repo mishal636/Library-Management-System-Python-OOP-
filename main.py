@@ -1,3 +1,5 @@
+import re
+
 from library import *
 
 class MainMenu:
@@ -16,9 +18,9 @@ class MainMenu:
             print("7. Load Library State")
             print("8. Exit")
 
-            choice = int(input("Enter your choice: "))
+            choice = input("Enter your choice: ").strip()
 
-            if choice == 1:
+            if choice == "1":
                 try:
                     title = input("Enter book title: ")
                     author = input("Enter book author: ")
@@ -31,7 +33,7 @@ class MainMenu:
                 else:
                     self.library.addBook(Book(title, author, ISBN))
 
-            elif choice == 2:
+            elif choice == "2":
                 try:
                     name = input("Enter user name: ")
                     email = input("Enter user email: ")
@@ -50,7 +52,7 @@ class MainMenu:
                     else:
                         self.library.addUser(Staff(name, email, telephone))
 
-            elif choice == 3:
+            elif choice == "3":
                 found = False
                 name = input("Enter user name: ")
                 title = input("Enter book title to borrow: ")
@@ -62,39 +64,42 @@ class MainMenu:
                         if user.name == name:
                             for book in self.library.books:
                                 if book.title == title:
-                                    self.library.borrowBook(user, book)
                                     found = True
+                                    try:
+                                        self.library.borrowBook(user, book)
+                                    except BorrowLimitExceededException as e:
+                                        print(e)
                 if not found:
                     print("User or book not found.")
 
-            elif choice == 4:
+            elif choice == "4":
                 name = input("Enter user name: ")
                 title = input("Enter book title to return: ")
                 found = False
 
                 for user in self.library.users:
                     if user.name == name:
-                        for book in user.borrowed_books:
+                        for book in list(user.borrowed_books):
                             if book.title == title:
                                 self.library.returnBook(user, book)
                                 found = True
                 if not found:
                     print("User or book not found.")
 
-            elif choice == 5:
+            elif choice == "5":
                 querytype = input("Search by (title/author): ")
                 query = input("Enter search query: ")
                 self.library.searchForBook(querytype, query)
 
-            elif choice == 6:
+            elif choice == "6":
                 filename = input("Enter filename to save library state: ")
                 self.library.saveState(filename)
 
-            elif choice == 7:
+            elif choice == "7":
                 filename = input("Enter filename to load library state: ")
                 self.library.loadState(filename)
 
-            elif choice == 8:
+            elif choice == "8":
                 break
 
             else:

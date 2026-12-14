@@ -17,149 +17,42 @@
 
 <br>
 
-# 📚 Library Management System (Python OOP)
+# Library Management System
 
-A fully functional **console‑based Library Management System** built using **Python OOP**, with features like user roles, borrowing limits, ISBN validation, and persistent storage using `pickle`.
+A console library system written in Python for an OOP course. It needs only the standard library.
 
-This project demonstrates strong fundamentals in:
-
-* Object‑Oriented Programming
-* Abstract Classes
-* Exception Handling
-* Serialization (Saving/Loading State)
-* Input Validation (Regex)
-* Clean, modular code structure
-
----
-
-## 🚀 Features
-
-### 🧩 Book Management
-
-* Add new books with **ISBN validation** (13‑digit format)
-* Prevent duplicate book entries using custom exception
-* Search books by **title** or **author**
-
-### 👥 User Management
-
-* Two user types:
-
-  * **Student** (borrow limit: 3)
-  * **Staff** (borrow limit: 5)
-* Adds user with **email** and **UAE phone number regex validation**
-
-### 📖 Borrowing System
-
-* Users can borrow books only if:
-
-  * They haven't reached their borrow limit
-  * The book isn't already borrowed
-* Custom exceptions for borrow limit violations
-* Returning books updates the book status properly
-
-### 💾 Save / Load System
-
-* Save the entire library state to a file using `pickle`
-* Load previously saved system state
-
----
-
-## 🏗️ Project Structure
-
-```
-LibrarySystem/
-│── library.py              # Main library classes
-│── main.py                 # Entry point with menu
-│── README.md               # Documentation
-│── saved_state.pkl         # (example saved file)
-```
-
----
-
-## 📦 Installation
+## Run it
 
 ```bash
-# Clone the repository
-$ git clone https://github.com/<your-username>/library-system.git
-$ cd library-system
-
-# Run the project
-$ python main.py
+git clone https://github.com/mishal636/Library-Management-System-Python-OOP-.git
+cd Library-Management-System-Python-OOP-
+python main.py
 ```
 
----
+Run the tests with `python -m unittest`.
 
-## 🖥️ Usage
+## What it does
 
-Once you run the script, the following menu will appear:
+- **Books:** add a book with a 13-digit ISBN, refuse duplicates, search by title or author
+- **Users:** students can borrow 3 books, staff 5
+- **Loans:** borrow and return, with a clear message when a book is out or a limit is reached
+- **Save and load:** keep the whole library in a file
 
-```
------ Library System -----
-1. Add Book
-2. Add User (Student/Staff)
-3. Borrow Book
-4. Return Book
-5. Search Book
-6. Save Library State
-7. Load Library State
-8. Exit
-```
+## What it shows
 
-Follow the menu prompts to manage your library.
+| Idea | Where |
+|---|---|
+| Inheritance and an abstract base class | `LibraryUser`, `Student`, `Staff` |
+| Custom exceptions | Invalid ISBN, duplicate book, borrow limit |
+| Input validation with regex | ISBN, email, UAE phone number |
+| Saving objects | `pickle` |
 
----
+Only load files you saved yourself. A `pickle` file can run code when it is opened, so a real system should use JSON or a database.
 
-## 🧪 Exception Handling Included
-
-* **InvalidISBNException** – triggered when ISBN is not 13 digits
-* **BookAlreadyExistException** – prevents duplicate books
-* **BorrowLimitExceededException** – prevents users from exceeding borrow limits
-
----
-
-## ✔️ Example Input Validations
-
-| Field     | Validation                | Regex              |
-| --------- | ------------------------- | ------------------ |
-| ISBN      | 13 digits                 | `^\d{13}$`         |
-| Email     | simple format check       | `^\w+@\w+\.\w{3}$` |
-| UAE Phone | +971 followed by 9 digits | `^\+971\d{9}$`     |
-
----
-
-## 📸 Demo
-
-*(Optional: you can later add screenshots of the console output here)*
-
----
-
-## 🧱 Technologies Used
-
-* Python 3
-* OOP Principles
-* ABC (Abstract Base Classes)
-* Regular Expressions
-* Pickle Module
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome! For major changes, please open an issue first.
-
----
-
-## ⭐ Acknowledgment
-
-Written as part of a **Python OOP coursework project**.
-
----
-
-## 🔗 GitHub Repository
-
-Replace with your link:
+## Files
 
 ```
-https://github.com/mishal636/Library-Management-System-Python-OOP-
+library.py        Books, users and the library
+main.py           Menu
+test_library.py   Tests
 ```
-
